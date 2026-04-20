@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Modern - Web Programming</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f39c12;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        /* Card Buku Modern */
+        .book-card {
+            display: flex;
+            background: #fff9f0;
+            border: 1px solid #ffeeba;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .book-card img {
+            width: 120px;
+            object-fit: cover;
+        }
+
+        .book-info {
+            padding: 15px;
+        }
+
+        .book-info div {
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"], input[type="password"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; /* Penting agar padding tidak merusak lebar */
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #25d366; /* Warna WhatsApp */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #128c7e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Daftar Buku & Form</h2>
+
+    <div class="book-card">
+        <img src="https://gunadarma.perpustakaan.co.id/appdata/images/bk/789-3128_37_11zon.jpg" alt="Cover Buku">
+        <div class="book-info">
+            <div style="font-weight: bold; color: #d35400;">Web Programming</div>
+            <div>Harga: <b>Rp 245.000</b></div>
+            <div>Pengarang: John Dean</div>
+        </div>
+    </div>
+
+    <form id="waForm">
+        <div class="form-group">
+            <label>Nama:</label>
+            <input type="text" id="nama" value="Nama Kamu" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password" required>
+        </div>
+
+        <div class="form-group">
+            <label>Jenis Kelamin:</label>
+            <div class="radio-group">
+                <label style="font-weight: normal;"><input type="radio" name="jk" value="Laki-laki" checked> Laki-laki</label>
+                <label style="font-weight: normal;"><input type="radio" name="jk" value="Perempuan"> Perempuan</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Hobi:</label>
+            <div class="checkbox-group">
+                <label style="font-weight: normal;"><input type="checkbox" name="hobi" value="Membaca"> Membaca</label>
+                <label style="font-weight: normal;"><input type="checkbox" name="hobi" value="Menulis" checked> Menulis</label>
+                <label style="font-weight: normal;"><input type="checkbox" name="hobi" value="Memancing"> Memancing</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Asal Kota:</label>
+            <select id="kota">
+                <option value="Semarang">Semarang</option>
+                <option value="Jakarta">Jakarta</option>
+                <option value="Surabaya">Surabaya</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Komentar Anda:</label>
+            <textarea id="komentar" rows="3">Silahkan katakan isi hati anda</textarea>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="sendToWA()">Kirim ke WhatsApp</button>
+    </form>
+</div>
+
+<script>
+    function sendToWA() {
+    // 1. PENGATURAN NOMOR WA (Ganti dengan nomor tujuan)
+    const phone = "6281234567890"; 
+    
+    // 2. MENGAMBIL DATA DARI FORM
+    const nama = document.getElementById('nama').value;
+    const kota = document.getElementById('kota').value;
+    const komentar = document.getElementById('komentar').value;
+    
+    // Mengambil Radio (Jenis Kelamin)
+    const jk = document.querySelector('input[name="jk"]:checked').value;
+    
+    // Mengambil Checkbox (Hobi)
+    const hobiArr = [];
+    document.querySelectorAll('input[name="hobi"]:checked').forEach((checkbox) => {
+        hobiArr.push(checkbox.value);
+    });
+    const hobi = hobiArr.length > 0 ? hobiArr.join(", ") : "-";
+
+    // 3. MENYUSUN PESAN DENGAN FORMAT RAPI
+    // %0A adalah kode untuk baris baru (Enter)
+    let pesan = "--- *FORMULIR PEMESANAN BUKU* ---%0A%0A";
+    pesan += `*Nama :* ${nama}%0A`;
+    pesan += `*Gender :* ${jk}%0A`;
+    pesan += `*Hobi :* ${hobi}%0A`;
+    pesan += `*Kota :* ${kota}%0A`;
+    pesan += `*Komentar :*%0A_${komentar}_%0A%0A`;
+    pesan += "------------------------------------------%0A";
+    pesan += "_Dikirim otomatis melalui sistem web_";
+
+    // 4. EKSEKUSI
+    const url = `https://wa.me/${phone}?text=${pesan}`;
+    window.open(url, '_blank').focus();
+}
+</script>
+
+</body>
+</html>
